@@ -1,0 +1,162 @@
+:root {
+  --bg: #f6f3ef;
+  --card: #ffffff;
+  --text: #2b1d22;
+  --muted: #6f6266;
+  --line: #e4dcd6;
+  --accent: #7b1e3a;
+  --accent-soft: #f3e3e8;
+  --warn-bg: #fff6e0;
+  --warn-text: #7a5400;
+  --err-bg: #fde8e8;
+  --err-text: #9b1c1c;
+  --ok: #1f7a4a;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #17121a;
+    --card: #221b25;
+    --text: #f1eaee;
+    --muted: #b3a6ad;
+    --line: #3a2f3d;
+    --accent: #e07a9a;
+    --accent-soft: #3b2230;
+    --warn-bg: #3a3014;
+    --warn-text: #f3d27a;
+    --err-bg: #3d1c1f;
+    --err-text: #f4a3a3;
+    --ok: #6fd39d;
+  }
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.45;
+}
+
+.top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  flex-wrap: wrap;
+  padding: 1.25rem 1.5rem;
+  border-bottom: 3px solid var(--accent);
+  background: var(--card);
+}
+
+h1 { margin: 0; font-size: 1.6rem; color: var(--accent); }
+h2 { margin: 0 0 0.4rem; font-size: 1.15rem; }
+h3 { margin: 1.2rem 0 0.5rem; font-size: 0.95rem; }
+
+.muted { color: var(--muted); }
+.small { font-size: 0.85rem; }
+
+.pill {
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  padding: 0.3rem 0.8rem;
+  font-size: 0.85rem;
+  background: var(--accent-soft);
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
+  gap: 1.25rem;
+  padding: 1.25rem 1.5rem 2rem;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.card {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 1.2rem 1.3rem;
+  min-width: 0;
+}
+
+.card.wide { grid-column: 1 / -1; }
+
+.fields {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(170px, 1fr));
+  gap: 0.75rem;
+  margin-top: 0.8rem;
+}
+
+.field { display: flex; flex-direction: column; gap: 0.2rem; font-size: 0.85rem; }
+.field small { font-size: 0.75rem; }
+
+input {
+  font: inherit;
+  padding: 0.45rem 0.55rem;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--bg);
+  color: var(--text);
+}
+
+input.bad { border-color: var(--err-text); }
+
+.buttons { display: flex; flex-wrap: wrap; gap: 0.6rem; margin-top: 1rem; }
+
+button {
+  font: inherit;
+  padding: 0.5rem 0.9rem;
+  border-radius: 8px;
+  border: 1px solid var(--line);
+  background: var(--bg);
+  color: var(--text);
+  cursor: pointer;
+}
+
+button.primary { background: var(--accent); border-color: var(--accent); color: #fff; }
+button:disabled { opacity: 0.6; cursor: wait; }
+
+.big { font-size: 2rem; font-weight: 700; color: var(--accent); margin-top: 0.4rem; }
+
+.truth { margin-top: 0.4rem; font-size: 0.9rem; }
+.truth.match { color: var(--ok); }
+.truth.miss { color: var(--err-text); }
+
+.bars { margin-top: 1rem; display: flex; flex-direction: column; gap: 0.5rem; }
+.bar-row { display: grid; grid-template-columns: 90px 1fr 52px; align-items: center; gap: 0.5rem; font-size: 0.85rem; }
+.bar-track { background: var(--accent-soft); border-radius: 6px; height: 12px; overflow: hidden; }
+.bar-fill { background: var(--accent); height: 100%; border-radius: 6px; transition: width 0.3s; }
+
+.notes { margin: 1rem 0 0; padding: 0.7rem 0.9rem 0.7rem 1.8rem; border-radius: 8px; font-size: 0.85rem; }
+.notes.warn { background: var(--warn-bg); color: var(--warn-text); }
+.notes.err { background: var(--err-bg); color: var(--err-text); }
+
+.history { padding-left: 1.2rem; margin: 0; font-size: 0.85rem; }
+
+.stats { display: flex; flex-wrap: wrap; gap: 0.6rem; margin-top: 0.6rem; }
+.stat {
+  background: var(--accent-soft);
+  border-radius: 10px;
+  padding: 0.55rem 0.9rem;
+  min-width: 120px;
+}
+.stat b { display: block; font-size: 1.2rem; }
+.stat span { font-size: 0.75rem; color: var(--muted); }
+
+.two-col { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1.5rem; }
+
+.table-wrap { overflow-x: auto; }
+table { border-collapse: collapse; width: 100%; font-size: 0.85rem; }
+th, td { border: 1px solid var(--line); padding: 0.4rem 0.6rem; text-align: left; }
+th { background: var(--accent-soft); }
+tr.chosen td { font-weight: 700; }
+td.diag { background: var(--accent-soft); font-weight: 700; }
+
+@media (max-width: 800px) {
+  .grid { grid-template-columns: 1fr; padding: 1rem; }
+}

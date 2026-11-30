@@ -1,0 +1,53 @@
+# Three containers:
+#   trainer   -> trains the model and saves it to the shared volume, then exits
+#   serving   -> starts only if training succeeded, serves the model from the volume
+#   api-tests -> starts once serving is healthy, tests it over the network
+
+name: wine-lab5
+
+services:
+  trainer:
+    build:
+      context: .
+      target: trainer
+    image: wine-lab5-trainer
+    container_name: wine_trainer
+    environment:
+      # Change these without editing code, e.g.  MIN_TEST_ACCURACY=0.99 docker compose up
+      TEST_SIZE: ${TEST_SIZE:-0.2}
+      RANDOM_STATE: ${RANDOM_STATE:-42}
+      CV_FOLDS: ${CV_FOLDS:-5}
+      MIN_TEST_ACCURACY: ${MIN_TEST_ACCURACY:-0.90}
+    volumes:
+      - model_artifacts:/artifacts
+
+  serving:
+    build:
+      context: .
+      target: serving
+    image: wine-lab5-serving
+    container_name: wine_serving
+    environment:
+      PORT: 8080
+    ports:
+      - "${HOST_PORT:-8080}:8080"
+    volumes:
+      - model_artifacts:/artifacts:ro   # read-only: serving cannot change the model
+    depends_on:
+      trainer:
+        condition: service_completed_successfully
+
+  api-tests:
+    build:
+      context: .
+      target: tester
+    image: wine-lab5-tests
+    container_name: wine_api_tests
+    environment:
+      API_URL: http://serving:8080
+    depends_on:
+      serving:
+        condition: service_healthy
+
+volumes:
+  model_artifacts:

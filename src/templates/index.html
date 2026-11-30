@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Wine Cultivar Classifier</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <header class="top">
+    <div>
+      <h1>Wine Cultivar Classifier</h1>
+      <p class="muted">MLOps Lab 5 &middot; Docker multi-container pipeline &middot; Muskan Jain</p>
+    </div>
+    <div id="status-pill" class="pill">Loading model&hellip;</div>
+  </header>
+
+  <main class="grid">
+    <section class="card" aria-labelledby="form-title">
+      <h2 id="form-title">Wine measurements</h2>
+      <p class="muted small">Enter the 13 chemical measurements, or load a wine from the test set. The range under each box is what the model saw in training.</p>
+      <form id="predict-form" novalidate>
+        <div class="fields">
+          {% for f in features %}
+          <label class="field">
+            <span>{{ labels[f] }}</span>
+            <input type="number" step="any" min="0" name="{{ f }}" id="f-{{ f }}"
+                   value="{{ '%g' % stats[f]['median'] }}" data-median="{{ '%g' % stats[f]['median'] }}">
+            <small class="muted">{{ '%g' % stats[f]['min'] }} &ndash; {{ '%g' % stats[f]['max'] }}</small>
+          </label>
+          {% endfor %}
+        </div>
+        <div class="buttons">
+          <button type="submit" class="primary">Predict</button>
+          <button type="button" id="sample-btn">Load a test wine</button>
+          <button type="button" id="reset-btn">Reset to typical values</button>
+        </div>
+      </form>
+    </section>
+
+    <section class="card" aria-labelledby="result-title">
+      <h2 id="result-title">Prediction</h2>
+      <div id="result-empty" class="muted">Press Predict to see the result.</div>
+      <div id="result" hidden>
+        <div class="big" id="result-class"></div>
+        <div class="muted" id="result-confidence"></div>
+        <div id="result-truth" class="truth" hidden></div>
+        <div id="prob-bars" class="bars"></div>
+      </div>
+      <ul id="warnings" class="notes warn" hidden></ul>
+      <ul id="errors" class="notes err" hidden></ul>
+
+      <h3>Recent predictions</h3>
+      <ol id="history" class="history"><li class="muted">None yet.</li></ol>
+    </section>
+
+    <section class="card wide" aria-labelledby="model-title">
+      <h2 id="model-title">Model card</h2>
+      <div id="model-summary" class="stats"></div>
+      <div class="two-col">
+        <div>
+          <h3>Model comparison (cross-validation on training data)</h3>
+          <div class="table-wrap"><table id="comparison"></table></div>
+        </div>
+        <div>
+          <h3>Confusion matrix (test set)</h3>
+          <div class="table-wrap"><table id="confusion"></table></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script src="{{ url_for('static', filename='app.js') }}"></script>
+</body>
+</html>

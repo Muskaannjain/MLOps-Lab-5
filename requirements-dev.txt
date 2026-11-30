@@ -1,0 +1,2 @@
+# Only for the test image, not the serving image.
+pytest==8.3.3
